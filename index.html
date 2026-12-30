@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 첫 번째 웹 페이지~</title>
+</head>
+<body>
+ <!-- 웹 페이지에 표시할 내용을 적습니다. -->  
+  <p>나의 첫 번째 웹 페이지.<br>
+    저는 자동차를 매우 좋아합니다.<br>
+    코딩도 매우 좋아합니다.<br>
+    코딩이 재미있어서 코딩을 배우고 있습니다.<br>
+                    <br>
+                    <br>
+                <br> 
+                <br>
+                <br>
+                <br>
+                <br>
+               </p>
+  <img src="C:\Users\miin7\OneDrive\사진\스크린샷\스크린샷 2026-12-19 113243.png" alt="내 사진">
+  <p> 댓글 많이 많이 달아주세요~^^ (악플금지)<br>
+    <br>
+    <br>
+    <br>
+    공지사항<br>
+          <br>
+    [2026.12.19] 댓글창 새로고침하면 댓글이 유지됩니다.</p>
+  <!-- 댓글창 시작 -->
+<div style="max-width:500px; margin:30px auto; padding:20px; border:1px solid #ddd; border-radius:10px;">
+
+    <h2>댓글</h2>
+
+    <input type="text" id="nickname" placeholder="닉네임 입력"
+    style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px;">
+
+    <textarea id="commentInput" placeholder="댓글을 입력하세요"
+    style="width:100%; box-sizing:border-box; height:100px; padding:10px;"></textarea>
+
+    <br><br>
+
+    <button onclick="addComment()"
+    style="background:#007bff; color:white; padding:10px 20px; border:none; border-radius:5px;">
+        댓글 등록
+    </button>
+
+    <h3>댓글 목록</h3>
+
+    <div id="commentList"></div>
+
+</div>
+<!-- 댓글창 끝 -->
+
+
+<!-- 댓글 기능 JavaScript -->
+<script>
+let comments = JSON.parse(localStorage.getItem("comments") || "[]");
+
+// 페이지를 열면 저장된 댓글 불러오기
+window.addEventListener("DOMContentLoaded", function() {
+    showComments();
+});
+
+// 댓글 등록
+function addComment() {
+    let nickname = document.getElementById("nickname").value.trim();
+    let comment = document.getElementById("commentInput").value.trim();
+
+    if (nickname === "" || comment === "") {
+        alert("닉네임과 댓글을 입력해주세요!");
+        return;
+    }
+
+    comments.push({
+        nickname: nickname,
+        comment: comment
+    });
+
+    localStorage.setItem("comments", JSON.stringify(comments));
+
+    document.getElementById("commentInput").value = "";
+
+    showComments();
+}
+
+// 댓글 목록 표시
+function showComments() {
+    let commentList = document.getElementById("commentList");
+
+    commentList.innerHTML = "";
+
+    comments.forEach(function(item, index) {
+        let newComment = document.createElement("div");
+
+        newComment.style.borderBottom = "1px solid #ddd";
+        newComment.style.padding = "10px";
+
+        let name = document.createElement("strong");
+        name.textContent = item.nickname;
+
+        let text = document.createElement("p");
+        text.textContent = item.comment;
+
+        let deleteButton = document.createElement("button");
+        deleteButton.textContent = "삭제";
+
+        deleteButton.onclick = function() {
+            comments.splice(index, 1);
+
+            localStorage.setItem("comments", JSON.stringify(comments));
+
+            showComments();
+        };
+
+        newComment.appendChild(name);
+        newComment.appendChild(text);
+        newComment.appendChild(deleteButton);
+
+        commentList.appendChild(newComment);
+    });
+}
+</script>
+<!-- 누적 방문자 카운터 시작 -->
+<div style="
+    text-align: center;
+    margin: 30px auto;
+    padding: 20px;
+    max-width: 300px;
+    background-color: #f0f8ff;
+    border: 2px solid #007bff;
+    border-radius: 15px;
+    font-family: Arial, sans-serif;
+">
+    <h3>누적 방문자 수</h3>
+
+    <h1 id="visitorCount" style="color: #007bff;">
+        0
+    </h1>
+
+    <p>방문해 주셔서 감사합니다!</p>
+</div>
+
+<script>
+    // 기존 누적 방문 횟수 불러오기
+    let visits = Number(localStorage.getItem("totalVisits")) || 0;
+
+    // 페이지를 열 때마다 1 증가
+    visits++;
+
+    // 누적 방문 횟수 저장
+    localStorage.setItem("totalVisits", visits);
+
+    // 화면에 방문 횟수 표시
+    document.getElementById("visitorCount").textContent =
+        visits.toLocaleString() + "명";
+</script>
+<!-- 누적 방문자 카운터 끝 -->
+ <!-- 자동 배경음악 -->
+<audio id="bgm" autoplay loop preload="auto">
+    <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+
+<script>S
+const bgm = document.getElementById("bgm");
+
+bgm.volume = 0.5;
+
+// 접속하자마자 음악 재생 시도
+window.addEventListener("load", function() {
+    bgm.play().catch(function() {
+        console.log("브라우저가 자동 재생을 차단했습니다.");
+    });
+});
+
+// 자동 재생이 차단되면 첫 클릭에 음악 시작
+document.addEventListener("click", function() {
+    if (bgm.paused) {
+        bgm.play();
+    }
+}, { once: true });
+</script>
+ </body>
+</html>
